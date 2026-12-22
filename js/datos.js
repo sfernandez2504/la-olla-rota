@@ -59,7 +59,9 @@ async function leerHoja(url) {
 
 window.cargarCarta = async function () {
   let platos = window.CARTA || [];
-  if (window.CARTA_CSV_URL) {
+  // Con ?sinhoja en la dirección se ignora la hoja y se usa js/carta.js (útil para probar cambios)
+  const sinHoja = new URLSearchParams(location.search).has("sinhoja");
+  if (window.CARTA_CSV_URL && !sinHoja) {
     try {
       platos = await leerHoja(window.CARTA_CSV_URL);
       // Si la hoja aún no tiene ingredientes o foto para un plato, se toman de js/carta.js (mismo nombre)
