@@ -50,20 +50,4 @@ window.cargarCarta().then(platos => {
 
   if (!carta.children.length) carta.append(el("p", "qr__cargando", "La carta no tiene platos disponibles en este momento."));
   carta.setAttribute("aria-busy", "false");
-
-  // Marca la sección que se está viendo
-  const enlaces = [...nav.querySelectorAll("a")];
-  const obs = new IntersectionObserver(entradas => {
-    entradas.forEach(e => {
-      if (!e.isIntersecting) return;
-      enlaces.forEach(a => {
-        const activo = a.hash === "#" + e.target.id;
-        a.toggleAttribute("aria-current", activo);
-        // centra la pestaña moviendo SOLO la barra de pestañas (scrollIntoView movía
-        // también la página y "devolvía" el scroll hacia arriba)
-        if (activo) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
-      });
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  document.querySelectorAll(".qr__seccion").forEach(s => obs.observe(s));
 });
