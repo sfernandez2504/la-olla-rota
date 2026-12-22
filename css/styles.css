@@ -1,0 +1,396 @@
+/* =========================================================
+   LA OLLA ROTA — estilos
+   Estilo minimalista beige y negro, solo colores planos
+   (sin degradados). El cobre del logo se usa en detalles.
+   ========================================================= */
+
+:root {
+  --hueso: #EEEAE2;        /* fondo claro */
+  --hueso-2: #E2DCD1;      /* bordes y espacios de foto sobre fondo claro */
+  --tinta: #18130F;        /* fondo oscuro y texto sobre fondo claro */
+  --tinta-2: #2C251F;      /* bordes y espacios de foto sobre fondo oscuro */
+  --cobre: #A84E27;        /* color del logo, sobre fondo claro */
+  --cobre-claro: #D2834F;  /* el mismo cobre, legible sobre fondo oscuro */
+  --gris: #675D55;         /* texto secundario sobre claro */
+  --gris-claro: #A89D91;   /* texto secundario sobre oscuro */
+
+  --titulo: "Alegreya Sans", "Segoe UI", sans-serif;
+  --texto: "Titillium Web", system-ui, sans-serif;
+
+  --ancho: min(1160px, 100% - 3rem);
+  --radio: 14px;
+  --curva: cubic-bezier(.22, .8, .24, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; overflow-x: clip; }
+
+body {
+  margin: 0;
+  background: var(--hueso);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  --fondo: var(--hueso);
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+p { margin: 0; }
+strong { font-weight: 600; }
+
+h1, h2, h3 { font-family: var(--titulo); font-weight: 500; line-height: 1.1; margin: 0; }
+/* Títulos de sección en mayúsculas espaciadas, como en la plantilla */
+h2 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+:focus-visible { outline: 2px solid var(--cobre); outline-offset: 3px; border-radius: 4px; }
+
+.saltar {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--tinta); color: var(--hueso); padding: .6rem 1rem; border-radius: 6px;
+}
+.saltar:focus { top: 1rem; }
+
+/* Secciones oscuras */
+.hero, .carta, .pedidos, .pie { background: var(--tinta); color: var(--hueso); --fondo: var(--tinta); }
+
+/* ---------- Botones (pastilla) ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .85rem 1.8rem;
+  border-radius: 999px;
+  background: var(--tinta); color: var(--hueso);
+  border: 1px solid var(--tinta);
+  font-family: var(--texto); font-weight: 600; font-size: .95rem; letter-spacing: .02em;
+  text-decoration: none;
+  transition: background .3s, color .3s, border-color .3s, transform .3s var(--curva);
+}
+.boton:hover { background: var(--cobre); border-color: var(--cobre); }
+.boton:active { transform: scale(.97); }
+.boton--claro { background: var(--hueso); color: var(--tinta); border-color: var(--hueso); }
+.boton--claro:hover { background: var(--cobre-claro); border-color: var(--cobre-claro); color: var(--tinta); }
+.boton--borde { background: transparent; color: currentColor; border-color: currentColor; }
+.boton--borde:hover { background: transparent; color: var(--cobre-claro); border-color: var(--cobre-claro); }
+.boton--chico { padding: .55rem 1.2rem; font-size: .875rem; }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem max(1.5rem, (100% - 1160px) / 2);
+  color: var(--hueso);
+  transition: background .4s, padding .4s;
+}
+.cabecera.solida { background: var(--tinta); padding-block: .7rem; }
+.marca { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+.marca img { width: 40px; height: auto; }
+.marca span { font-family: var(--titulo); font-size: 1.3rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+
+.nav { display: flex; align-items: center; gap: 2rem; }
+.nav a:not(.boton) {
+  text-decoration: none; font-size: .95rem; color: var(--hueso); opacity: .8;
+  position: relative; transition: opacity .3s;
+}
+.nav a:not(.boton)::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .4s var(--curva);
+}
+.nav a:not(.boton):hover { opacity: 1; }
+.nav a:not(.boton):hover::after { transform: scaleX(1); }
+.nav .boton { background: var(--hueso); color: var(--tinta); border-color: var(--hueso); }
+.nav .boton:hover { background: var(--cobre-claro); border-color: var(--cobre-claro); }
+
+.menu-toggle { display: none; }
+
+/* ---------- Inicio ---------- */
+.hero {
+  position: relative; isolation: isolate;
+  min-height: 100svh;
+  display: grid; place-items: center;
+  text-align: center;
+  padding: 7rem 1.5rem 5rem;
+  overflow: hidden;
+}
+/* foto o video de fondo con una capa oscura plana encima para leer el texto */
+.hero__fondo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.hero:has(.hero__fondo)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(24, 19, 15, .7); }
+.hero:has(.hero__fondo) .hero__bajada, .hero:has(.hero__fondo) .hero__lugar { color: var(--hueso); }
+.hero:has(.hero__fondo) .hero__isotipo { display: none; }
+
+.hero__isotipo { width: clamp(80px, 10vw, 120px); height: auto; margin: 0 auto 2rem; }
+.hero__lugar {
+  font-size: .95rem; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gris-claro); margin-bottom: 1.25rem;
+}
+.hero__titulo {
+  font-size: clamp(2.8rem, 9vw, 7.5rem);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-right: -.12em; /* compensa el espaciado de la última letra para centrar */
+}
+.hero__titulo .linea { display: block; overflow: hidden; padding-bottom: .08em; }
+.hero__titulo .linea > span { display: inline-block; }
+.hero__bajada { color: var(--gris-claro); margin-top: 1.25rem; font-size: 1.15rem; }
+.hero__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2.5rem; }
+
+/* ---------- Secciones ---------- */
+.seccion { width: var(--ancho); margin-inline: auto; padding-block: clamp(5rem, 11vw, 8.5rem); }
+
+/* ---------- Fotos (esquinas redondeadas, colores planos) ---------- */
+.foto {
+  position: relative; overflow: hidden;
+  border-radius: var(--radio);
+  display: grid; place-items: center;
+  background: var(--hueso-2);
+}
+.foto > img, .foto > video { width: 100%; height: 100%; object-fit: cover; }
+.foto--vacia { color: var(--gris); font-size: .875rem; }
+.carta .foto { background: var(--tinta-2); }
+.carta .foto--vacia { color: var(--gris-claro); }
+
+/* Aparición: una cortina del color del fondo se recoge y la foto se acomoda */
+.js .revelar[data-animar] { opacity: 1; transform: none; }
+.js .revelar::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: var(--fondo);
+  transform-origin: top;
+  transition: transform 1.3s var(--curva);
+  transition-delay: inherit;
+}
+.js .revelar > * { transform: scale(1.15); transition: transform 1.8s var(--curva); transition-delay: inherit; }
+.js .revelar.visible::after { transform: scaleY(0); }
+.js .revelar.visible > * { transform: none; }
+
+/* ---------- Nosotros ---------- */
+.nosotros { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
+.nosotros__fotos { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); }
+.nosotros__foto--1 { grid-column: 1 / 8; grid-row: 1; aspect-ratio: 4 / 5; align-self: start; }
+.nosotros__foto--2 { grid-column: 6 / 13; grid-row: 1; aspect-ratio: 4 / 5; margin-top: 35%; z-index: 1; outline: 10px solid var(--hueso); }
+.nosotros__texto h2 { margin-bottom: 1.75rem; max-width: 14ch; }
+.nosotros__texto p { color: var(--gris); max-width: 46ch; }
+.nosotros__texto p + p { margin-top: 1rem; }
+.nosotros__texto .boton { margin-top: 2.25rem; }
+
+/* ---------- Platos de la casa ---------- */
+.casa { overflow: hidden; border-top: 1px solid var(--hueso-2); }
+.casa__fijo { padding-block: clamp(5rem, 10vw, 7rem); }
+.casa__encabezado { width: var(--ancho); margin-inline: auto; margin-bottom: 3rem; text-align: center; }
+.casa__encabezado p { color: var(--gris); margin-top: .75rem; }
+
+/* Platos de la casa: grilla fija de platos redondos (sin carrusel) */
+.casa__pista {
+  width: var(--ancho); margin-inline: auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 3rem clamp(1.5rem, 3vw, 2.5rem);
+}
+.destacado { text-align: center; }
+.destacado .plato { width: 82%; margin-inline: auto; transition: transform .8s var(--curva); }
+.destacado:hover .plato { transform: rotate(14deg); }
+.destacado h3 { font-size: 1.45rem; margin-top: 1.4rem; }
+.destacado p { color: var(--gris); margin: .35rem auto 0; font-size: .95rem; max-width: 26ch; }
+
+/* plato redondo (foto o espacio vacío, en colores planos) */
+.plato { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 50%; background: var(--hueso-2); }
+.plato img { width: 100%; height: 100%; object-fit: cover; }
+.plato--vacio { display: grid; place-items: center; background: #D9D1C4; border: 14px solid var(--hueso-2); }
+.plato--vacio::after { content: "Foto del plato"; color: var(--gris); font-size: .8rem; }
+
+/* ---------- Carta (sección oscura) ---------- */
+.carta__encabezado { text-align: center; }
+.carta__encabezado p { color: var(--gris-claro); margin-top: .9rem; }
+
+.carta__filtros {
+  display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap;
+  margin-block: 2.25rem 3.5rem;
+}
+.carta__filtros button {
+  font: inherit; font-size: .95rem; cursor: pointer;
+  padding: .5rem 1.3rem; border-radius: 999px;
+  background: transparent; color: var(--gris-claro);
+  border: 1px solid var(--tinta-2);
+  transition: background .3s, color .3s, border-color .3s;
+}
+.carta__filtros button:hover { color: var(--hueso); border-color: var(--gris-claro); }
+.carta__filtros button[aria-selected="true"] { background: var(--hueso); color: var(--tinta); border-color: var(--hueso); }
+
+.carta__cuerpo {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.carta__visor { position: sticky; top: 6rem; }
+.carta__foto { aspect-ratio: 1; transition: opacity .25s ease, transform .5s var(--curva); }
+.carta__foto.cambiando { opacity: 0; transform: scale(.97); }
+
+/* Acordeón de platos */
+.plato-item { border-bottom: 1px solid var(--tinta-2); }
+.plato-item:first-child { border-top: 1px solid var(--tinta-2); }
+.plato-item h3 { margin: 0; font-size: inherit; }
+.plato-item button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.3rem 0; background: none; border: 0; cursor: pointer; text-align: left;
+  font-family: var(--titulo); font-weight: 500; font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--hueso);
+  transition: color .3s;
+}
+.plato-item button:hover, .plato-item.abierto button { color: var(--cobre-claro); }
+.plato-item__signo { position: relative; width: 16px; height: 16px; flex: none; }
+.plato-item__signo::before, .plato-item__signo::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px;
+  background: currentColor; transition: transform .4s var(--curva);
+}
+.plato-item__signo::after { transform: rotate(90deg); }
+.plato-item.abierto .plato-item__signo::after { transform: rotate(0); }
+
+.plato-item__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--curva); }
+.plato-item.abierto .plato-item__panel { grid-template-rows: 1fr; }
+.plato-item__interior { overflow: hidden; }
+.plato-item__interior > p { color: var(--gris-claro); max-width: 52ch; padding-bottom: 1.1rem; }
+.plato-item__foto { display: none; }
+
+/* Íconos de ingredientes */
+.ingredientes {
+  list-style: none; margin: 0; padding: 0 0 1.6rem;
+  display: flex; flex-wrap: wrap; gap: 1.1rem 1.4rem;
+}
+.ingredientes li { display: grid; justify-items: center; gap: .3rem; width: 3.6rem; text-align: center; }
+.ingredientes svg { width: 30px; height: 30px; color: var(--cobre); }
+.carta .ingredientes svg, .qr .ingredientes svg { color: var(--cobre-claro); }
+.ingredientes span { font-size: .75rem; line-height: 1.2; color: var(--gris); }
+.carta .ingredientes span, .qr .ingredientes span { color: var(--gris-claro); }
+
+.carta__completa { text-align: center; margin-top: 3.5rem; }
+
+.entra { animation: entrar .5s var(--curva) both; }
+@keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- El salón ---------- */
+.salon__encabezado { margin-bottom: 3rem; text-align: center; }
+.salon__encabezado p { color: var(--gris); margin-top: .75rem; }
+.salon__galeria {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: clamp(140px, 17vw, 210px);
+}
+.g1 { grid-column: span 4; grid-row: span 2; }
+.g2 { grid-column: span 2; }
+.g3 { grid-column: span 2; }
+.g4 { grid-column: span 3; }
+.g5 { grid-column: span 3; }
+.salon__galeria .foto:nth-child(2) { transition-delay: .12s; }
+.salon__galeria .foto:nth-child(3) { transition-delay: .24s; }
+.salon__galeria .foto:nth-child(4) { transition-delay: .12s; }
+.salon__galeria .foto:nth-child(5) { transition-delay: .24s; }
+
+/* ---------- Pedidos (sección oscura) ---------- */
+.pedidos__caja { text-align: center; }
+.pedidos__caja > p { color: var(--gris-claro); margin: 1rem auto 0; max-width: 46ch; }
+.pedidos__opciones { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2.5rem; }
+
+/* ---------- Visítanos ---------- */
+.visitanos { text-align: center; }
+.visitanos dl { margin: 2.5rem 0; display: grid; gap: 1.75rem; }
+.visitanos dt { font-size: .85rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.visitanos dd { margin: .3rem 0 0; color: var(--gris); }
+.visitanos dd a { text-underline-offset: 4px; }
+.visitanos__mapa {
+  margin-top: 4rem;
+  aspect-ratio: 16 / 7;
+  border-radius: var(--radio); overflow: hidden;
+  background: var(--hueso-2);
+}
+.visitanos__mapa iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(.95); }
+
+/* ---------- Pie ---------- */
+.pie { padding: 3.5rem max(1.5rem, (100% - 1160px) / 2) 2.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+.pie__marca { display: flex; align-items: center; gap: 1rem; }
+.pie__marca img { width: 56px; height: auto; }
+.pie__marca p { font-family: var(--titulo); font-size: 1.3rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; }
+.pie__marca span { font-family: var(--texto); font-size: .9rem; color: var(--gris-claro); letter-spacing: 0; text-transform: none; }
+.pie__redes { display: flex; gap: 1.5rem; }
+.pie__redes a { color: var(--gris-claro); text-decoration: none; font-size: .95rem; }
+.pie__redes a:hover { color: var(--hueso); }
+.pie__legal { grid-column: 1 / -1; color: var(--gris-claro); font-size: .85rem; padding-top: 1.5rem; border-top: 1px solid var(--tinta-2); }
+
+/* ---------- WhatsApp flotante ---------- */
+.whatsapp-flotante {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40;
+  width: 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--cobre); color: var(--hueso);
+  transition: transform .4s var(--curva), opacity .4s, background .3s;
+}
+.whatsapp-flotante svg { width: 26px; height: 26px; }
+.whatsapp-flotante:hover { transform: scale(1.06); }
+.whatsapp-flotante.oculto { opacity: 0; transform: scale(.6); pointer-events: none; }
+
+/* ---------- Aparición al hacer scroll (solo si JS está activo) ---------- */
+.js [data-animar] { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--curva), transform .9s var(--curva); }
+.js [data-animar].visible { opacity: 1; transform: none; }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: grid; gap: 6px; place-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: transparent; border: 1px solid rgba(238, 234, 226, .35); cursor: pointer; z-index: 60;
+  }
+  .menu-toggle span { width: 18px; height: 1.5px; background: var(--hueso); transition: transform .35s var(--curva); }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+  .nav {
+    position: fixed; inset: 0; z-index: 55;
+    flex-direction: column; justify-content: center; gap: 1.75rem;
+    background: var(--tinta);
+    opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s;
+  }
+  .nav.abierto { opacity: 1; visibility: visible; }
+  .nav a:not(.boton) { font-family: var(--titulo); font-size: 1.9rem; letter-spacing: .1em; text-transform: uppercase; opacity: 1; }
+  .marca { position: relative; z-index: 60; }
+
+  .nosotros { grid-template-columns: 1fr; }
+  .nosotros__fotos { max-width: 520px; }
+
+  .carta__cuerpo { grid-template-columns: 1fr; }
+  .carta__visor { display: none; }
+  .plato-item__foto { display: grid; aspect-ratio: 4 / 3; margin-bottom: 1.1rem; }
+
+  .salon__galeria { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: .6rem; }
+  .g1 { grid-column: span 2; grid-row: span 2; }
+  .g2, .g3, .g4, .g5 { grid-column: span 1; }
+
+  .visitanos__mapa { aspect-ratio: 4 / 3; }
+  .pie { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  body { font-size: 1rem; }
+  .marca span { font-size: 1.1rem; }
+  .hero__titulo { letter-spacing: .08em; margin-right: -.08em; }
+  .hero__acciones .boton, .pedidos__opciones .boton { flex: 1 1 100%; }
+  .casa__pista { grid-template-columns: 1fr 1fr; gap: 2.25rem 1rem; }
+  .destacado .plato { width: 100%; }
+  .destacado h3 { font-size: 1.2rem; margin-top: 1rem; }
+  .destacado p { font-size: .85rem; }
+  .plato--vacio { border-width: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-animar] { opacity: 1; transform: none; }
+  .js .revelar::after { display: none; }
+  .js .revelar > * { transform: none; }
+}

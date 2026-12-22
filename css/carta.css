@@ -1,0 +1,67 @@
+/* =========================================================
+   Carta QR — fondo negro y letras claras, como el menú de la
+   plantilla; pensada para leerse en el celular, en la mesa
+   ========================================================= */
+body.qr { background: var(--tinta); color: var(--hueso); --fondo: var(--tinta); }
+.qr { max-width: 640px; margin-inline: auto; }
+html:has(.qr) { scroll-padding-top: 4.5rem; }
+
+.qr__cabecera { text-align: center; padding: 3rem 1.5rem 2rem; }
+.qr__cabecera img { width: 72px; height: auto; margin-inline: auto; }
+.qr__cabecera h1 { font-size: 2.2rem; margin-top: 1.2rem; text-transform: uppercase; letter-spacing: .12em; margin-right: -.12em; }
+.qr__cabecera p { color: var(--gris-claro); margin-top: .4rem; letter-spacing: .28em; text-transform: uppercase; font-size: .85rem; }
+
+/* pestañas fijas arriba */
+.qr__secciones {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none;
+  padding: .75rem 1.25rem;
+  background: var(--tinta);
+  border-bottom: 1px solid var(--tinta-2);
+}
+.qr__secciones::-webkit-scrollbar { display: none; }
+.qr__secciones a {
+  flex: none; text-decoration: none; font-size: .95rem;
+  padding: .45rem 1rem; border-radius: 999px;
+  color: var(--gris-claro); border: 1px solid var(--tinta-2);
+  transition: background .3s, color .3s, border-color .3s;
+}
+.qr__secciones a[aria-current] { background: var(--hueso); color: var(--tinta); border-color: var(--hueso); }
+
+.qr__carta { padding: 1rem 1.5rem 2rem; }
+.qr__cargando { text-align: center; color: var(--gris-claro); padding: 3rem 0; }
+
+.qr__seccion { padding-top: 2.75rem; }
+.qr__seccion h2 { font-size: 1.6rem; margin-bottom: .75rem; text-align: center; }
+.qr__seccion--dia {
+  border: 1px solid var(--tinta-2); border-radius: var(--radio);
+  padding: 1.5rem 1.25rem .5rem; margin-top: 1.5rem;
+}
+
+.qr__lista { list-style: none; margin: 0; padding: 0; }
+.qr__plato {
+  display: flex; gap: 1rem; align-items: center;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--tinta-2);
+}
+.qr__plato:last-child { border-bottom: 0; }
+.qr__plato img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex: none; }
+.qr__texto { flex: 1; min-width: 0; }
+.qr__linea { display: flex; align-items: baseline; gap: .75rem; }
+.qr__linea h3 { font-size: 1.25rem; text-transform: uppercase; letter-spacing: .06em; }
+.qr__precio { margin-left: auto; white-space: nowrap; font-size: 1rem; font-weight: 600; }
+.qr__texto p { color: var(--gris-claro); font-size: .95rem; margin-top: .2rem; }
+
+.qr__texto .ingredientes { padding: .8rem 0 0; gap: .6rem .9rem; }
+.qr__texto .ingredientes li { width: 3rem; }
+.qr__texto .ingredientes svg { width: 24px; height: 24px; }
+.qr__texto .ingredientes span { font-size: .7rem; }
+
+.qr__pie {
+  text-align: center; padding: 2.5rem 1.5rem 3.5rem;
+  border-top: 1px solid var(--tinta-2);
+  display: grid; gap: 1rem; justify-items: center;
+}
+.qr__pie p { color: var(--gris-claro); }
+.qr__pie .boton { background: var(--hueso); color: var(--tinta); border-color: var(--hueso); }
+.qr__volver { color: var(--gris-claro); font-size: .9rem; text-underline-offset: 4px; }

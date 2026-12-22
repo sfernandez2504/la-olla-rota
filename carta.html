@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta | La Olla Rota</title>
+  <meta name="description" content="Carta de La Olla Rota: cocina criolla, fusión y marina en Huaura.">
+  <meta name="theme-color" content="#18130F">
+  <link rel="icon" href="assets/img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&family=Titillium+Web:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/carta.css">
+</head>
+<body class="qr">
+
+  <header class="qr__cabecera">
+    <a href="index.html" aria-label="Ir a la página principal de La Olla Rota">
+      <img src="assets/img/isotipo-crema.webp" alt="" width="72" height="69">
+    </a>
+    <h1>La Olla Rota</h1>
+    <p>Nuestra carta</p>
+  </header>
+
+  <nav class="qr__secciones" id="qrSecciones" aria-label="Secciones de la carta">
+    <!-- se llena desde js/carta-qr.js -->
+  </nav>
+
+  <main class="qr__carta" id="qrCarta" aria-busy="true">
+    <p class="qr__cargando">Cargando la carta…</p>
+  </main>
+
+  <footer class="qr__pie">
+    <p>¿Quieres llevar algo a casa?</p>
+    <a class="boton" href="https://wa.me/51998294673?text=Hola%20La%20Olla%20Rota%2C%20quisiera%20hacer%20un%20pedido%3A" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <a class="qr__volver" href="index.html">Ver la página del restaurante</a>
+  </footer>
+
+  <script src="js/carta.js" defer></script>
+  <script src="js/iconos.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/carta-qr.js" defer></script>
+</body>
+</html>

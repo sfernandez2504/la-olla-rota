@@ -1,0 +1,10 @@
+# Archivos internos que no se publican
+.claude/
+.codegraph/
+GUIA-CARTA-GOOGLE-SHEETS.md
+prompt-logo.md
+plantilla-carta.csv
+assets/img/Logotipo minimalista de La Olla Rota.png
+assets/img/isotipo.png
+assets/img/logo-original.webp
+assets/img/mascara-pincel.svg

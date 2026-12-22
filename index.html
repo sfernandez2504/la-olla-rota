@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Olla Rota | Restaurante en Huaura</title>
+  <meta name="description" content="Cocina criolla, fusión y marina en Huaura, Perú. Visítanos en Av. Ancash 420 o haz tu pedido por WhatsApp o Llamafood.">
+  <meta name="theme-color" content="#18130F">
+  <link rel="icon" href="assets/img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&family=Titillium+Web:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <!-- ===== CABECERA ===== -->
+  <header class="cabecera" id="cabecera">
+    <a class="marca" href="#inicio" aria-label="La Olla Rota, ir al inicio">
+      <img src="assets/img/isotipo-crema.webp" alt="" width="40" height="38">
+      <span>La Olla Rota</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#carta">Carta</a>
+      <a href="#salon">El salón</a>
+      <a href="#visitanos">Visítanos</a>
+      <a class="boton boton--chico" href="#pedidos">Hacer pedido</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===== INICIO ===== -->
+    <section class="hero" id="inicio">
+      <!-- Foto de fondo provisional (Unsplash, uso libre). Cámbiala por una foto propia
+           (assets/img/hero.webp) o usa el video de abajo. -->
+      <img class="hero__fondo" alt="" aria-hidden="true" fetchpriority="high"
+           src="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=1920&q=75&auto=format&fit=crop"
+           srcset="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=70&auto=format&fit=crop 800w,
+                   https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=1400&q=72&auto=format&fit=crop 1400w,
+                   https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=1920&q=75&auto=format&fit=crop 1920w"
+           sizes="100vw">
+      <!-- Video de fondo (opcional): quita la foto de arriba y descomenta esta línea:
+      <video class="hero__fondo" autoplay muted loop playsinline poster="assets/img/hero.webp" aria-hidden="true"><source src="assets/video/hero.mp4" type="video/mp4"></video>
+      -->
+      <div class="hero__contenido">
+        <img class="hero__isotipo" src="assets/img/isotipo-crema.webp" alt="" width="120" height="114">
+        <p class="hero__lugar">Restaurante en Huaura</p>
+        <h1 class="hero__titulo"><span class="linea"><span>La Olla Rota</span></span></h1>
+        <p class="hero__bajada">Cocina criolla, fusión y marina</p>
+        <div class="hero__acciones">
+          <a class="boton boton--claro" href="#pedidos">Hacer pedido</a>
+          <a class="boton boton--borde" href="#carta">Ver la carta</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NOSOTROS ===== -->
+    <section class="nosotros seccion" id="nosotros">
+      <!-- Fotos provisionales de Unsplash (uso libre): cámbialas por fotos propias
+           (assets/img/...) cuando las tengas. -->
+      <div class="nosotros__fotos">
+        <div class="foto revelar nosotros__foto nosotros__foto--1" data-animar><img src="https://images.unsplash.com/photo-1669310095420-8cd109dba5cb?w=800&h=1000&fit=crop&q=72&auto=format" alt="Mesa servida en un salón cálido" loading="lazy"></div>
+        <div class="foto revelar nosotros__foto nosotros__foto--2" data-animar><img src="https://images.unsplash.com/photo-1761314037195-1508e44c6bd2?w=800&h=1000&fit=crop&q=72&auto=format" alt="Ceviche con chicharrón de calamar y choclo" loading="lazy"></div>
+      </div>
+      <div class="nosotros__texto" data-animar>
+        <h2>Tres cocinas, una mesa</h2>
+        <p>En La Olla Rota cocinamos lo que nos gusta comer: los guisos criollos de siempre, el pescado fresco del norte chico y platos de fusión que mezclan lo mejor de ambos.</p>
+        <p>Por eso nuestra carta es larga. Vengas en familia, con amigos o de paso por Huaura, hay un plato esperándote.</p>
+        <a class="boton" href="#carta">Ver la carta</a>
+      </div>
+    </section>
+
+    <!-- ===== PLATOS DE LA CASA ===== -->
+    <section class="casa" id="casa" aria-labelledby="casaTitulo">
+      <div class="casa__fijo">
+        <div class="casa__encabezado">
+          <h2 id="casaTitulo">Platos de la casa</h2>
+          <p>Los que más se piden en el salón.</p>
+        </div>
+        <div class="casa__pista" id="casaPista">
+          <!-- se llena con los platos marcados como destacados -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CARTA ===== -->
+    <section class="carta" id="carta">
+      <div class="seccion">
+        <div class="carta__encabezado" data-animar>
+          <h2>Nuestra carta</h2>
+          <p>Elige una cocina y abre cada plato para ver sus ingredientes.</p>
+        </div>
+
+        <div class="carta__filtros" role="tablist" aria-label="Tipo de cocina">
+          <button role="tab" aria-selected="true" data-filtro="criolla">Criolla</button>
+          <button role="tab" aria-selected="false" data-filtro="marina">Marina</button>
+          <button role="tab" aria-selected="false" data-filtro="fusion">Fusión</button>
+        </div>
+
+        <div class="carta__cuerpo">
+          <!-- Foto grande del plato abierto (solo en pantallas anchas) -->
+          <div class="carta__visor" aria-hidden="true">
+            <div class="foto carta__foto" id="cartaFoto"></div>
+          </div>
+          <div class="carta__acordeon" id="cartaLista">
+            <!-- se llena desde la hoja de Google o js/carta.js -->
+          </div>
+        </div>
+
+        <p class="carta__completa"><a class="boton boton--borde" href="carta.html">Abrir la carta completa</a></p>
+      </div>
+    </section>
+
+    <!-- ===== EL SALÓN ===== -->
+    <section class="salon seccion" id="salon">
+      <div class="salon__encabezado" data-animar>
+        <h2>El salón</h2>
+        <p>Mesas amplias para venir con toda la familia.</p>
+      </div>
+      <div class="salon__galeria">
+        <div class="foto revelar g1" data-animar><img src="https://images.unsplash.com/photo-1636405189493-181ecf851006?w=1200&h=900&fit=crop&q=72&auto=format" alt="Salón con mesas de madera y luz cálida" loading="lazy"></div>
+        <div class="foto revelar g2" data-animar><img src="https://images.unsplash.com/photo-1578496780896-7081cc23c111?w=800&h=500&fit=crop&q=72&auto=format" alt="Familia compartiendo la mesa" loading="lazy"></div>
+        <div class="foto revelar g3" data-animar><img src="https://images.unsplash.com/photo-1581349485608-9469926a8e5e?w=800&h=500&fit=crop&q=72&auto=format" alt="Cocinero emplatando en la cocina" loading="lazy"></div>
+        <div class="foto revelar g4" data-animar><img src="https://images.unsplash.com/photo-1608816042754-d69cb2271bea?w=1000&h=560&fit=crop&q=72&auto=format" alt="Mesas de madera del salón" loading="lazy"></div>
+        <div class="foto revelar g5" data-animar><img src="https://images.unsplash.com/photo-1533777419517-3e4017e2e15a?w=1000&h=560&fit=crop&q=72&auto=format" alt="Amigos brindando en la mesa" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- ===== PEDIDOS ===== -->
+    <section class="pedidos" id="pedidos">
+      <div class="seccion pedidos__caja" data-animar>
+        <h2>Pide desde tu casa</h2>
+        <p>Escríbenos por WhatsApp con tu pedido o pídelo por Llamafood para que te lo lleven.</p>
+        <div class="pedidos__opciones">
+          <a class="boton boton--claro" id="pedidoWhatsapp" href="https://wa.me/51998294673" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          <!-- TODO: reemplazar href con el enlace real de La Olla Rota en Llamafood -->
+          <a class="boton boton--borde" href="#" target="_blank" rel="noopener">Pedir por Llamafood</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VISÍTANOS ===== -->
+    <section class="visitanos seccion" id="visitanos">
+      <div class="visitanos__info" data-animar>
+        <h2>Nos vemos pronto</h2>
+        <dl>
+          <div>
+            <dt>Visítanos</dt>
+            <dd>Av. Ancash 420, Huaura</dd>
+          </div>
+          <div>
+            <dt>Horario</dt>
+            <!-- TODO: confirmar días de atención -->
+            <dd>Lunes a domingo, de 11:00 a. m. a 5:00 p. m.</dd>
+          </div>
+          <div>
+            <dt>Pedidos por WhatsApp</dt>
+            <dd><a href="https://wa.me/51998294673" target="_blank" rel="noopener">998 294 673</a></dd>
+          </div>
+        </dl>
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&destination=-11.0706557,-77.6043275" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="visitanos__mapa" data-animar>
+        <iframe
+          title="Mapa: Av. Ancash 420, Huaura"
+          src="https://www.google.com/maps?q=-11.0706557,-77.6043275&z=17&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PIE ===== -->
+  <footer class="pie">
+    <div class="pie__marca">
+      <img src="assets/img/isotipo-crema.webp" alt="" width="56" height="53">
+      <p>La Olla Rota<br><span>Cocina criolla, fusión y marina en Huaura</span></p>
+    </div>
+    <!-- TODO: agregar enlaces reales de redes sociales -->
+    <nav class="pie__redes" aria-label="Redes sociales">
+      <a href="#" aria-label="Facebook">Facebook</a>
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <a href="#" aria-label="TikTok">TikTok</a>
+    </nav>
+    <p class="pie__legal">© <span id="anio">2026</span> La Olla Rota. Huaura, Perú.</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="whatsapp-flotante" id="whatsappFlotante" href="https://wa.me/51998294673" target="_blank" rel="noopener" aria-label="Hacer pedido por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/carta.js" defer></script>
+  <script src="js/iconos.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
