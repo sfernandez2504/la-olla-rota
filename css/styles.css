@@ -75,6 +75,7 @@ h2 {
   transition: background .3s, color .3s, border-color .3s, transform .3s var(--curva);
 }
 .boton:hover { background: var(--cobre); border-color: var(--cobre); }
+.boton__icono { height: 26px; width: auto; margin: -.2rem .6rem -.2rem 0; }
 .boton:active { transform: scale(.97); }
 .boton--claro { background: var(--hueso); color: var(--tinta); border-color: var(--hueso); }
 .boton--claro:hover { background: var(--cobre-claro); border-color: var(--cobre-claro); color: var(--tinta); }
@@ -326,12 +327,11 @@ h2 {
 /* ---------- WhatsApp flotante ---------- */
 .whatsapp-flotante {
   position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40;
-  width: 54px; height: 54px; border-radius: 50%;
+  width: 64px; height: 64px; border-radius: 50%;
   display: grid; place-items: center;
-  background: var(--cobre); color: var(--hueso);
   transition: transform .4s var(--curva), opacity .4s, background .3s;
 }
-.whatsapp-flotante svg { width: 26px; height: 26px; }
+.whatsapp-flotante img { width: 100%; height: 100%; }
 .whatsapp-flotante:hover { transform: scale(1.06); }
 .whatsapp-flotante.oculto { opacity: 0; transform: scale(.6); pointer-events: none; }
 
