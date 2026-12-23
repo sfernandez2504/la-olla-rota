@@ -320,9 +320,6 @@ h2 {
 .pie__marca img { width: 56px; height: auto; }
 .pie__marca p { font-family: var(--titulo); font-size: 1.3rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; }
 .pie__marca span { font-family: var(--texto); font-size: .9rem; color: var(--gris-claro); letter-spacing: 0; text-transform: none; }
-.pie__redes { display: flex; gap: 1.5rem; }
-.pie__redes a { color: var(--gris-claro); text-decoration: none; font-size: .95rem; }
-.pie__redes a:hover { color: var(--hueso); }
 .pie__legal { grid-column: 1 / -1; color: var(--gris-claro); font-size: .85rem; padding-top: 1.5rem; border-top: 1px solid var(--tinta-2); }
 
 /* ---------- WhatsApp flotante ---------- */
